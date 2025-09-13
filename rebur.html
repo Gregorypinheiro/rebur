@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rebur</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo"></div>
+        <span>RideNow</span>
+      </div>
+      <nav class="nav">
+        <a href="#">Motorista</a>
+        <a href="#">Empresas</a>
+        <a href="#">Ajuda</a>
+      </nav>
+      <button class="btn primary">Entrar</button>
+    </header>
+
+    <main class="hero">
+      <section class="left">
+        <h1>Vá a qualquer lugar, a qualquer hora</h1>
+        <p>Peça uma corrida confiável em minutos.</p>
+        <form class="card" onsubmit="event.preventDefault()">
+          <label>Ponto de partida</label>
+          <input id="pickup" placeholder="Rua A, 123" />
+          <label>Destino</label>
+          <input id="dropoff" placeholder="Av. B, 456" />
+          <div class="row">
+            <div class="options">
+              <button type="button" class="chip selected" data-type="economy">Economy</button>
+              <button type="button" class="chip" data-type="comfort">Comfort</button>
+              <button type="button" class="chip" data-type="xl">XL</button>
+            </div>
+            <div id="estimate" class="estimate"></div>
+          </div>
+          <button class="btn black wfull">Pedir agora</button>
+        </form>
+        <small class="muted">Valores estimados. O preço final pode variar.</small>
+      </section>
+      <aside class="right card">
+        <div class="map"></div>
+        <ul class="benefits">
+          <li><strong>Chegue com segurança:</strong> motoristas avaliados e rotas rastreadas.</li>
+          <li><strong>Opções para cada bolso:</strong> Economy, Comfort e XL.</li>
+          <li><strong>Pagamento fácil:</strong> Cartão, Pix ou carteira digital.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> RideNow</span>
+      <div class="links">
+        <a href="#">Privacidade</a><a href="#">Termos</a><a href="#">Contato</a>
+      </div>
+    </footer>
+
+    <script>
+      const chips = document.querySelectorAll(".chip");
+      let type = "economy";
+      const baseMap = { economy: 1.5, comfort: 2.2, xl: 3.0 };
+      chips.forEach((c) =>
+        c.addEventListener("click", () => {
+          chips.forEach((x) => x.classList.remove("selected"));
+          c.classList.add("selected");
+          type = c.dataset.type;
+          updateEstimate();
+        })
+      );
+      function updateEstimate() {
+        const pickup = document.getElementById("pickup").value.trim();
+        const dropoff = document.getElementById("dropoff").value.trim();
+        const el = document.getElementById("estimate");
+        if (!pickup || !dropoff) { el.textContent = ""; return; }
+        const km = 8.4; // simulado
+        const price = (km * baseMap[type] + 5).toFixed(2);
+        el.textContent = `Estimativa: R$ ${price}`;
+      }
+      document.getElementById("pickup").addEventListener("input", updateEstimate);
+      document.getElementById("dropoff").addEventListener("input", updateEstimate);
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RideNow</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo"></div>
+        <span>RideNow</span>
+      </div>
+      <nav class="nav">
+        <a href="#">Motorista</a>
+        <a href="#">Empresas</a>
+        <a href="#">Ajuda</a>
+      </nav>
+      <button class="btn primary">Entrar</button>
+    </header>
+
+    <main class="hero">
+      <section class="left">
+        <h1>Vá a qualquer lugar, a qualquer hora</h1>
+        <p>Peça uma corrida confiável em minutos.</p>
+        <form class="card" onsubmit="event.preventDefault()">
+          <label>Ponto de partida</label>
+          <input id="pickup" placeholder="Rua A, 123" />
+          <label>Destino</label>
+          <input id="dropoff" placeholder="Av. B, 456" />
+          <div class="row">
+            <div class="options">
+              <button type="button" class="chip selected" data-type="economy">Economy</button>
+              <button type="button" class="chip" data-type="comfort">Comfort</button>
+              <button type="button" class="chip" data-type="xl">XL</button>
+            </div>
+            <div id="estimate" class="estimate"></div>
+          </div>
+          <button class="btn black wfull">Pedir agora</button>
+        </form>
+        <small class="muted">Valores estimados. O preço final pode variar.</small>
+      </section>
+      <aside class="right card">
+        <div class="map"></div>
+        <ul class="benefits">
+          <li><strong>Chegue com segurança:</strong> motoristas avaliados e rotas rastreadas.</li>
+          <li><strong>Opções para cada bolso:</strong> Economy, Comfort e XL.</li>
+          <li><strong>Pagamento fácil:</strong> Cartão, Pix ou carteira digital.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> RideNow</span>
+      <div class="links">
+        <a href="#">Privacidade</a><a href="#">Termos</a><a href="#">Contato</a>
+      </div>
+    </footer>
+
+    <script>
+      const chips = document.querySelectorAll(".chip");
+      let type = "economy";
+      const baseMap = { economy: 1.5, comfort: 2.2, xl: 3.0 };
+      chips.forEach((c) =>
+        c.addEventListener("click", () => {
+          chips.forEach((x) => x.classList.remove("selected"));
+          c.classList.add("selected");
+          type = c.dataset.type;
+          updateEstimate();
+        })
+      );
+      function updateEstimate() {
+        const pickup = document.getElementById("pickup").value.trim();
+        const dropoff = document.getElementById("dropoff").value.trim();
+        const el = document.getElementById("estimate");
+        if (!pickup || !dropoff) { el.textContent = ""; return; }
+        const km = 8.4; // simulado
+        const price = (km * baseMap[type] + 5).toFixed(2);
+        el.textContent = `Estimativa: R$ ${price}`;
+      }
+      document.getElementById("pickup").addEventListener("input", updateEstimate);
+      document.getElementById("dropoff").addEventListener("input", updateEstimate);
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
